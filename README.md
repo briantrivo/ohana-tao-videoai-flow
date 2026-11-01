@@ -1,6 +1,6 @@
 # 🎬 Tao_VideoAI_Flow: Kỹ Năng Tự Động Hóa Sản Xuất Video AI & Phát Hành Đa Kênh
 
-[![Antigravity](https://img.shields.io/badge/Google-Antigravity%20Skill-4285F4?style=for-the-badge&logo=google)](https://github.com/briantrivo/tao-videoai-flow)
+[![Antigravity](https://img.shields.io/badge/Google-Antigravity%20Skill-4285F4?style=for-the-badge&logo=google)](https://github.com/briantrivo/ohana-tao-videoai-flow)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Playwright](https://img.shields.io/badge/Playwright-Automation-2EAD33?style=for-the-badge&logo=playwright)](https://playwright.dev/)
 [![Status](https://img.shields.io/badge/Production-Ready-brightgreen?style=for-the-badge)]()
@@ -64,7 +64,7 @@ Mở **PowerShell** trên máy tính của bạn và chạy lệnh sau:
 
 ```powershell
 # 1. Clone repository về thư mục Skills của Antigravity
-git clone https://github.com/briantrivo/tao-videoai-flow.git "$HOME\.gemini\config\skills\tao-videoai-flow"
+git clone https://github.com/briantrivo/ohana-tao-videoai-flow.git "$HOME\.gemini\config\skills\tao-videoai-flow"
 
 # 2. Di chuyển vào thư mục và chạy script cài đặt tự động
 cd "$HOME\.gemini\config\skills\tao-videoai-flow"
@@ -79,7 +79,7 @@ Nếu bạn đang mở một thư mục dự án trong Google Antigravity:
 
 ```powershell
 # Clone trực tiếp vào thư mục .agents/skills/ của dự án
-git clone https://github.com/briantrivo/tao-videoai-flow.git ".agents\skills\tao-videoai-flow"
+git clone https://github.com/briantrivo/ohana-tao-videoai-flow.git ".agents\skills\tao-videoai-flow"
 
 # Cài đặt thư viện phụ thuộc
 pip install -r ".agents\skills\tao-videoai-flow\requirements.txt"
