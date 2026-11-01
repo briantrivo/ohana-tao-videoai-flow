@@ -1,0 +1,18 @@
+{
+  "ohana": {
+    "enabled": true,
+    "storage_file": "",
+    "jwt_token": "",
+    "user_id": "6a2b94942f902cff3378ec80",
+    "community_dialog_id": "6a79a796d80972000e4a47c9",
+    "report_dialog_id": "6ad462cc626f00000f59df9a"
+  },
+  "zalo": {
+    "enabled": true,
+    "group_name": "OHANA TOÀN QUỐC TEAM TRÍ"
+  },
+  "browser": {
+    "cdp_url": "http://127.0.0.1:9222",
+    "flow_url": "https://flow.google.com/project/d14a5fbc-d060-47ce-8fe4-d4f2e2e46743/tool/998545ca-937c-4bcf-a828-ff5a035d14cf"
+  }
+}

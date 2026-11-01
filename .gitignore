@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environment & secrets
+config.json
+.env
+*.token
+GetSecureStorage*.json
+
+# Media files & test outputs
+*.mp4
+*.avi
+*.mkv
+screenshots/
+promo_screenshots/
+meeting_screenshots/
+*.png
+*.jpg
+*.jpeg
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Logs
+*.log
