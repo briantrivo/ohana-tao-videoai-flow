@@ -1,18 +1,33 @@
 {
-  "ohana": {
+  "browser": {
+    "executable_path": "",
+    "cdp_port": 9222,
+    "offscreen": true,
+    "flow_url": "https://flow.google.com/project/YOUR_PROJECT_ID/tool/YOUR_TOOL_ID"
+  },
+  "defaults": {
+    "scenes": 5,
+    "voice_region": "Miền Nam (Sài Gòn)",
+    "male_voice": "Nam Sài Gòn (Chuẩn)",
+    "female_voice": "Nữ Sài Gòn (Chuẩn)"
+  },
+  "facebook": {
     "enabled": true,
-    "storage_file": "",
-    "jwt_token": "",
-    "user_id": "6a2b94942f902cff3378ec80",
-    "community_dialog_id": "6a79a796d80972000e4a47c9",
-    "report_dialog_id": "6ad462cc626f00000f59df9a"
+    "profile_url": "https://www.facebook.com/profile.php?id=YOUR_PROFILE_ID",
+    "profile_name": "YOUR_FACEBOOK_NAME"
   },
   "zalo": {
     "enabled": true,
     "group_name": "OHANA TOÀN QUỐC TEAM TRÍ"
   },
-  "browser": {
-    "cdp_url": "http://127.0.0.1:9222",
-    "flow_url": "https://flow.google.com/project/d14a5fbc-d060-47ce-8fe4-d4f2e2e46743/tool/998545ca-937c-4bcf-a828-ff5a035d14cf"
+  "ohana": {
+    "enabled": true,
+    "application_id": 11673,
+    "auth_key": "YOUR_CONNECTYCUBE_AUTH_KEY",
+    "storage_file": "",
+    "jwt_token": "",
+    "user_id": "YOUR_OHANA_USER_ID",
+    "community_dialog_id": "YOUR_COMMUNITY_DIALOG_ID",
+    "report_dialog_id": "YOUR_REPORT_DIALOG_ID"
   }
 }

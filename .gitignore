@@ -3,19 +3,23 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Local environment & secrets
+# Local environment & secrets (NEVER COMMIT)
 config.json
+tao_videoai_config.json
 .env
+.env.*
 *.token
-GetSecureStorage*.json
+*SecureStorage*.json
+agent_video_history.json
 
-# Media files & test outputs
+# Media files & runtime screenshots
 *.mp4
 *.avi
 *.mkv
+*.mov
 screenshots/
-promo_screenshots/
-meeting_screenshots/
+*_screenshots/
+input_data*/
 *.png
 *.jpg
 *.jpeg

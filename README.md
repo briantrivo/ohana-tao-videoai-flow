@@ -1,180 +1,178 @@
-# 🎬 Tao_VideoAI_Flow: Kỹ Năng Tự Động Hóa Sản Xuất Video AI & Phát Hành Đa Kênh
+# 🎬 Tao_VideoAI_Flow (v2.0): Kỹ Năng Sản Xuất Video AI Đa Phân Cảnh & Xuất Bản Tự Động 4 Kênh
 
-[![Antigravity](https://img.shields.io/badge/Google-Antigravity%20Skill-4285F4?style=for-the-badge&logo=google)](https://github.com/briantrivo/ohana-tao-videoai-flow)
+[![Antigravity](https://img.shields.io/badge/Google-Antigravity%20Skill%20v2.0-4285F4?style=for-the-badge&logo=google)](https://github.com/briantrivo/ohana-tao-videoai-flow)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Playwright](https://img.shields.io/badge/Playwright-Automation-2EAD33?style=for-the-badge&logo=playwright)](https://playwright.dev/)
-[![Status](https://img.shields.io/badge/Production-Ready-brightgreen?style=for-the-badge)]()
+[![Playwright](https://img.shields.io/badge/Playwright-Offscreen%20CDP-2EAD33?style=for-the-badge&logo=playwright)](https://playwright.dev/)
+[![License](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge)](./LICENSE)
 
-**`Tao_VideoAI_Flow`** là kỹ năng (Skill) mở rộng chuyên nghiệp dành cho **Google Antigravity AI Assistant**. Kỹ năng này đóng gói toàn bộ quy trình vận hành chuẩn (**SOP 7 bước khép kín**) từ sản xuất video AI chất lượng cao trên nền tảng **Google Flow** (`flow.google.com` - công cụ *VŨ TƯ AI - Vlog Creator*), tự động nhận diện giới tính và lồng tiếng tự nhiên theo vùng miền, đến tự động phát hành đồng thời lên **Ohana App** và **Group Zalo**, sau đó tự động gửi báo cáo công việc.
-
----
-
-## 🌟 Điểm Nổi Bật
-
-1. **Phân tích Nhân vật & Tự động Lồng tiếng theo Giới tính:**
-   - 👨 **Nhân vật Nam:** Vùng miền `Miền Nam (Sài Gòn)` $\rightarrow$ Tông giọng `Nam Sài Gòn (Chuẩn)`.
-   - 👩 **Nhân vật Nữ:** Vùng miền `Miền Nam (Sài Gòn)` $\rightarrow$ Tông giọng `Nữ Sài Gòn (Chuẩn)`.
-2. **Quy trình 5 bước Chuẩn hóa trên Google Flow:**
-   - Tự động nạp ý tưởng & gán ảnh vào 3 Slot (Nhân vật, Bối cảnh, Mascot/Sản phẩm).
-   - `1. Tạo kịch bản`: Tự động phân tách 5 phân cảnh logic.
-   - `2. Tạo chuỗi ảnh`: AI sinh chuỗi storyboard 5 ảnh đồng nhất bằng model *Nano Banana Pro*.
-   - `3. Đồng nhất Prompt`: Đồng bộ hóa prompt tạo video kèm thẻ thoại `[DIALOGUE: "..."]`.
-   - `4. Xuất video đồng loạt`: Render đồng loạt 5 clip video độc lập (Omni Flash).
-   - `Ghép Phim (Render)`: Ghép nối thành video 40 giây hoàn chỉnh chuẩn HD (1280x720).
-3. **Phát hành Đa kênh Tự động (Bước 6):**
-   - **Ohana Community (6.1 & 6.2):** Tải video lên chế độ *Public Streaming* vào `Group CỘNG ĐỒNG OHANA C` và gửi kèm bài viết nội dung tóm tắt (~50 từ) ngay dưới video.
-   - **Zalo Group (6.1 & 6.2):** Tự động điều hướng và đăng video HD kèm bài viết tóm tắt (~50 từ) lên `Group Zalo "OHANA TOÀN QUỐC TEAM TRÍ"`.
-4. **Báo cáo Công việc (Bước 7):**
-   - Tự động gửi tin nhắn báo cáo xác nhận tiến độ kèm ID bài đăng vào `Group TRỢ LÝ BÁO CÁO CÔNG VIỆC`.
+**`tao-videoai-flow` (v2.0)** là bộ kỹ năng (Skill) & AI Agent chuyên sâu dành cho **Google Antigravity**. Bộ công cụ tự động hóa **100% chạy ngầm ngoài màn hình (Off-screen / Zero Focus Steal)** toàn bộ quy trình từ sản xuất Video AI đa phân cảnh tùy biến (`5 cảnh = 40s`, `6 cảnh = 48s`, ...) trên **Google Flow (`VŨ TƯ AI - Vlog Creator`)** đến phát hành đồng bộ lên **4 kênh**: **Facebook cá nhân**, **Group Zalo**, **Cộng Đồng Ohana C** và **Nhóm Báo Cáo Công Việc**.
 
 ---
 
-## 🔄 Sơ Đồ Quy Trình 7 Bước (SOP Architecture)
+## 🌟 Điểm Nâng Cấp Đột Phá Trong Phiên Bản v2.0
+
+1. **👻 100% Chạy Ngầm Ngoài Màn Hình (Zero Focus Steal):**
+   - Khởi chạy trình duyệt Cốc Cốc / Chrome qua cổng CDP ở tọa độ ngoài màn hình (`--window-position=-3200,-3200` + `SW_SHOWNOACTIVATE`).
+   - Loại bỏ hoàn toàn thao tác chiếm chuột/bàn phím (`pyautogui`), giúp bạn thoải mái làm việc khác trên máy tính trong lúc AI dựng phim và đăng bài.
+2. **🎞️ Tùy Biến Số Lượng Phân Cảnh Linh Hoạt (`--scenes N`):**
+   - Hỗ trợ tự động điều chỉnh thanh trượt số lượng cảnh (`cursor-ns-resize`) trên Google Flow: tạo video **5 phân cảnh (40 giây)**, **6 phân cảnh (48 giây)** hoặc theo yêu cầu chiến dịch.
+3. **🧑 Bảo Đảm Tuyệt Đối Tính Nhất Quán Nhân Vật (3-Slot Media Engine):**
+   - Gán chính xác ảnh Nhân vật chính (`Slot 0`), Bối cảnh (`Slot 1`), Sản phẩm/Mascot (`Slot 2`) theo tên tệp định danh, tự động xác nhận hộp thoại điều khoản khuôn mặt và kiểm đếm tiến độ thực (`N/N` ảnh Storyboard Nano Banana Pro & `N/N` clip Omni Flash).
+4. **🚀 Phát Hành Tự Động Trọn Gói 4 Kênh + Chụp Ảnh Nghiệm Thu Live:**
+   - **Kênh 1 – Facebook cá nhân:** Tự động đóng popup chat, tự động nhận diện và chuyển đổi từ chế độ Fanpage về đúng trang cá nhân chỉ định, đăng Video MP4 kèm bài viết đầy đủ và chụp ảnh minh chứng trên tường cá nhân.
+   - **Kênh 2 – Group Zalo (`chat.zalo.me`):** Gửi trực tiếp tệp Video MP4 chất lượng cao kèm bản tóm tắt ~50 từ qua Playwright CDP ngầm.
+   - **Kênh 3 – Cộng Đồng Ohana C:** Upload S3 chế độ `Public Streaming` (`public: true`) kèm bài tóm tắt ~50 từ.
+   - **Kênh 4 – Nhóm Báo Cáo Công Việc:** Gửi báo cáo nghiệm thu chi tiết kèm dung lượng, thời lượng, link streaming và các mã Message ID.
+
+---
+
+## 🔄 Kiến Trúc Quy Trình Khép Kín (SOP v2.0)
 
 ```mermaid
 flowchart TD
-    A["📥 Nhận Yêu Cầu (Ảnh MC, Bối Cảnh, Mascot, Kịch Bản)"] --> B["⚙️ Bước 0: Nhận diện Giới tính & Tông giọng Sài Gòn"]
-    B --> C["📝 Bước 1: Tạo kịch bản (5 Phân cảnh)"]
-    C --> D["🎨 Bước 2: Tạo chuỗi ảnh Storyboard (Nano Banana Pro)"]
+    A["📥 Đầu vào: Ảnh Nhân vật, Bối cảnh, Sản phẩm + Nội dung"] --> B["⚙️ Bước 0: Khởi chạy CDP Ngầm + Chọn Giọng Sài Gòn + Đặt N Phân cảnh"]
+    B --> C["📝 Bước 1: Tạo kịch bản (Đủ N/N cảnh)"]
+    C --> D["🎨 Bước 2: Tạo chuỗi ảnh Storyboard (Nano Banana Pro - Đủ N/N ảnh)"]
     D --> E["✨ Bước 3: Đồng nhất Prompt & Khẩu hình [DIALOGUE]"]
-    E --> F["🎬 Bước 4: Xuất video đồng loạt (Omni Flash)"]
-    F --> G["🎞️ Bước 5: Ghép Phim & Trích xuất MP4 (40s HD)"]
-    G --> H1["🚀 Bước 6.1 & 6.2: Đăng Video & Content 50 từ lên Ohana"]
-    G --> H2["💬 Bước 6.1 & 6.2: Đăng Video & Content 50 từ lên Zalo Group"]
-    H1 --> I["📩 Bước 7: Gửi Báo Cáo vào TRỢ LÝ BÁO CÁO CÔNG VIỆC"]
+    E --> F["🎬 Bước 4: Xuất video đồng loạt (Omni Flash - Đủ N/N Clips)"]
+    F --> G["🎞️ Bước 5: Ghép Phim Render & Xuất MP4 (40s / 48s+ Full HD)"]
+    G --> H1["🌐 Kênh 1: Facebook Cá Nhân (Auto Profile Switch + Full Post)"]
+    G --> H2["💬 Kênh 2: Group Zalo (CDP Off-screen + Tóm tắt ~50 từ)"]
+    G --> H3["📱 Kênh 3: Cộng Đồng Ohana C (S3 Public Stream + Tóm tắt ~50 từ)"]
+    H1 --> I["📋 Kênh 4: Gửi Báo Cáo Nghiệm Thu & Ảnh Minh Chứng Live"]
     H2 --> I
+    H3 --> I
 ```
 
 ---
 
-## 💻 Yêu Cầu Hệ Thống
+## ⚡ Hướng Dẫn Cài Đặt Nhanh
 
-- **Hệ điều hành:** Windows 10 / 11 (64-bit)
-- **Môi trường:** Python 3.10 trở lên
-- **Trình duyệt:** Google Chrome hoặc Cốc Cốc
-- **Phần mềm AI:** [Google Antigravity](https://antigravity.google.com/)
+### Cách 1: Cài đặt tự động vào Antigravity Global Skills (Khuyên dùng)
 
----
-
-## ⚡ Hướng Dẫn Cài Đặt (Dành Cho Bạn Bè)
-
-### Cách 1: Cài đặt tự động 1 lệnh (Khuyên dùng)
-
-Mở **PowerShell** trên máy tính của bạn và chạy lệnh sau:
+Mở **PowerShell** và chạy:
 
 ```powershell
-# 1. Clone repository về thư mục Skills của Antigravity
 git clone https://github.com/briantrivo/ohana-tao-videoai-flow.git "$HOME\.gemini\config\skills\tao-videoai-flow"
-
-# 2. Di chuyển vào thư mục và chạy script cài đặt tự động
 cd "$HOME\.gemini\config\skills\tao-videoai-flow"
 .\install.ps1
 ```
 
-*(Hoặc tải mã nguồn về, giải nén và nhấp đúp chuột vào file `install.bat`)*
+*(Hoặc tải ZIP giải nén và nhấp đúp vào `install.bat`)*
 
-### Cách 2: Cài đặt trực tiếp vào Workspace dự án hiện tại
-
-Nếu bạn đang mở một thư mục dự án trong Google Antigravity:
+### Cách 2: Tích hợp trực tiếp vào Workspace dự án
 
 ```powershell
-# Clone trực tiếp vào thư mục .agents/skills/ của dự án
 git clone https://github.com/briantrivo/ohana-tao-videoai-flow.git ".agents\skills\tao-videoai-flow"
-
-# Cài đặt thư viện phụ thuộc
 pip install -r ".agents\skills\tao-videoai-flow\requirements.txt"
 playwright install chromium
 ```
 
 ---
 
-## ⚙️ Cấu Hình Môi Trường (`config.json`)
+## ⚙️ Cấu Hình Bảo Mật (`config.json`)
 
-Tạo file `config.json` từ file mẫu `config.example.json` (được tạo tự động sau khi cài đặt):
+Sao chép `config.example.json` thành `config.json` (tệp `config.json` đã được đưa vào `.gitignore` để bảo vệ tuyệt đối thông tin cá nhân & token):
 
 ```json
 {
-  "ohana": {
+  "browser": {
+    "executable_path": "",
+    "cdp_port": 9222,
+    "offscreen": true,
+    "flow_url": "https://flow.google.com/project/YOUR_PROJECT_ID/tool/YOUR_TOOL_ID"
+  },
+  "defaults": {
+    "scenes": 5,
+    "voice_region": "Miền Nam (Sài Gòn)",
+    "male_voice": "Nam Sài Gòn (Chuẩn)",
+    "female_voice": "Nữ Sài Gòn (Chuẩn)"
+  },
+  "facebook": {
     "enabled": true,
-    "jwt_token": "YOUR_OHANA_JWT_TOKEN",
-    "user_id": "6a2b94942f902cff3378ec80",
-    "community_dialog_id": "6a79a796d80972000e4a47c9",
-    "report_dialog_id": "6ad462cc626f00000f59df9a"
+    "profile_url": "https://www.facebook.com/profile.php?id=YOUR_PROFILE_ID",
+    "profile_name": "Tên Trang Cá Nhân Của Bạn"
   },
   "zalo": {
     "enabled": true,
     "group_name": "OHANA TOÀN QUỐC TEAM TRÍ"
   },
-  "browser": {
-    "cdp_url": "http://127.0.0.1:9222",
-    "flow_url": "https://flow.google.com/project/YOUR_PROJECT_ID/tool/YOUR_TOOL_ID"
+  "ohana": {
+    "enabled": true,
+    "application_id": 11673,
+    "auth_key": "YOUR_CONNECTYCUBE_AUTH_KEY",
+    "storage_file": "",
+    "jwt_token": "YOUR_OHANA_JWT_TOKEN",
+    "user_id": "YOUR_OHANA_USER_ID",
+    "community_dialog_id": "YOUR_COMMUNITY_DIALOG_ID",
+    "report_dialog_id": "YOUR_REPORT_DIALOG_ID"
   }
 }
 ```
 
-> **Ghi chú:** Nếu không sử dụng Ohana hoặc Zalo, bạn có thể đặt `"enabled": false` trong phần tương ứng. Skill sẽ tự động bỏ qua bước đó một cách an toàn.
+> **Lưu ý:** Bạn có thể bật/tắt độc lập từng kênh bằng khóa `"enabled": true/false` trong `facebook`, `zalo` hoặc `ohana`.
 
 ---
 
-## 🚀 Hướng Dẫn Sử Dụng
+## 🚀 Cách Sử Dụng
 
-### 1. Sử dụng trực tiếp trong Google Antigravity (Khuyên dùng)
+### 1. Gọi trực tiếp bằng Slash Command trong Google Antigravity
 
-Sau khi cài đặt, bạn chỉ cần mở Google Antigravity và trò chuyện tự nhiên:
+Đính kèm ảnh nhân vật / sản phẩm vào khung chat Antigravity và gõ:
 
 ```text
-Dùng skill Tao_VideoAI_Flow tạo video cho tôi với nội dung sau:
-[Dán nội dung kịch bản hoặc gửi ảnh MC, ảnh sản phẩm kèm theo]
+/tao-videoai-flow Video em tạo 6 phân cảnh luôn nhé.
+[Dán nội dung bài viết / kịch bản tiếp thị tại đây]
 ```
 
-Hoặc gọi qua Slash Command:
-```text
-/tao-videoai-flow [kèm theo nội dung và tệp hình ảnh]
-```
-
-Antigravity sẽ tự động:
-1. Nhận diện ảnh nhân vật (Nam $\rightarrow$ Nam Sài Gòn, Nữ $\rightarrow$ Nữ Sài Gòn).
-2. Điều khiển trình duyệt tự động thực hiện trọn vẹn 5 bước trên Google Flow.
-3. Xuất file video hoàn chỉnh ra máy tính.
-4. Phát hành lên Ohana & Zalo kèm bài viết tóm tắt (~50 từ).
-5. Gửi báo cáo hoàn tất vào nhóm báo cáo.
-
-### 2. Sử dụng độc lập qua Command Line (CLI)
+### 2. Chạy bằng dòng lệnh CLI (`ohana_video_engine.py`)
 
 ```powershell
-python "scripts\generate_vlog_flow.py" `
-  --character "input_data\character.jpg" `
-  --background "input_data\background.png" `
-  --product "input_data\mascot.jpg" `
-  --script-file "input_data\content.txt" `
-  --output "output_video.mp4" `
-  --auto-post
+# Sản xuất video 6 phân cảnh (48s) và tự động xuất bản trọn gói 4 kênh
+python "scripts\ohana_video_engine.py" `
+  --topic "Chiến dịch Ohana Pickleball Club" `
+  --character "input\char_mc.jpg" `
+  --background "input\bg_scene.jpg" `
+  --product "input\banner_product.jpg" `
+  --script-file "input\content.txt" `
+  --scenes 6 `
+  --output "OHANA_VIDEO_6SCENES.mp4" `
+  --auto-publish
+
+# Chỉ đăng video MP4 có sẵn lên Facebook và Zalo
+python "scripts\ohana_video_engine.py" `
+  --skip-flow `
+  --video "OHANA_VIDEO_6SCENES.mp4" `
+  --script-file "input\content.txt" `
+  --channels "facebook,zalo"
 ```
 
 ---
 
-## 📁 Cấu Trúc Thư Mục Repository
+## 📁 Cấu Trúc Thư Mục
 
 ```text
-tao-videoai-flow/
-├── SKILL.md                  # Hướng dẫn cốt lõi của Skill cho Antigravity AI
-├── README.md                 # Tài liệu hướng dẫn chi tiết
-├── requirements.txt          # Danh sách thư viện Python phụ thuộc
-├── config.example.json       # File cấu hình mẫu
-├── install.ps1               # Script cài đặt tự động bằng PowerShell
-├── install.bat               # Script cài đặt 1-click cho Windows
-├── .gitignore                # Danh sách file loại trừ không đẩy lên Git
+ohana-tao-videoai-flow/
+├── SKILL.md                        # Chỉ dẫn kích hoạt Skill chuẩn Antigravity
+├── README.md                       # Tài liệu hướng dẫn cài đặt & sử dụng
+├── LICENSE                         # Giấy phép MIT
+├── requirements.txt                # Thư viện Python phụ thuộc
+├── config.example.json             # Mẫu cấu hình an toàn (không chứa token thật)
+├── install.ps1 / install.bat       # Bộ cài đặt tự động 1 chạm cho Windows
+├── agents/
+│   └── ohana-video-creator.md      # Định nghĩa AI Agent Persona chuyên trách
 ├── references/
-│   └── sop_google_flow.md    # Tài liệu kỹ thuật tham chiếu chi tiết SOP 7 bước
+│   └── sop_google_flow.md          # Cẩm nang kỹ thuật DOM, CDP & xử lý biên thực chiến
 └── scripts/
-    ├── generate_vlog_flow.py # Engine tự động hóa 5 bước trên Google Flow
-    └── post_ohana_and_report.py # Script phát hành đa kênh lên Ohana & Zalo
+    ├── ohana_video_engine.py       # Engine hợp nhất v2.0 (Google Flow N-cảnh + 4 Kênh)
+    ├── generate_vlog_flow.py       # CLI wrapper tương thích ngược cho luồng dựng video
+    └── post_ohana_and_report.py    # CLI wrapper phát hành đa kênh độc lập
 ```
 
 ---
 
-## 📄 License & Tác giả
+## 📄 Tác Giả & Bản Quyền
 
 - **Phát triển bởi:** Brian Trí Võ ([@briantrivo](https://github.com/briantrivo))
-- **Hệ sinh thái:** Ohana AI Ecosystem
+- **Hệ sinh thái:** Astronixa Ohana AI Ecosystem
 - **Giấy phép:** MIT License
