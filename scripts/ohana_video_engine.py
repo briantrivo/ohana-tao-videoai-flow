@@ -637,32 +637,47 @@ def publish_to_facebook(video_path, post_content, screenshots_dir, cfg):
             fb_page.keyboard.press("Escape")
             time.sleep(1)
 
-            composer_btn = fb_page.locator('div[role="button"]:has-text("Bạn đang nghĩ gì?")').first
+            composer_sel = 'div[role="button"]:has-text("Bạn đang nghĩ gì"), div[role="button"]:has-text("bạn đang nghĩ gì")'
+            composer_btn = fb_page.locator(composer_sel).first
             if (composer_btn.count() == 0 or not composer_btn.is_visible()) and profile_name:
                 print(f"-> [Facebook] Tự động chuyển hồ sơ về trang cá nhân '{profile_name}'...")
                 top_btn = fb_page.locator(
-                    "div[aria-label='Tài khoản của bạn'], div[aria-label='Trang cá nhân của bạn'], div[role='banner'] [role='button']"
+                    "div[aria-label='Tài khoản của bạn'], div[aria-label='Trang cá nhân của bạn'], svg[aria-label='Tài khoản của bạn'], div[role='banner'] [role='button']"
                 ).last
                 if top_btn.is_visible():
                     top_btn.click(force=True)
                     time.sleep(2.5)
                     opt = fb_page.locator(
-                        f"div[role='dialog'] :text('{profile_name}'), div[role='menu'] :text('{profile_name}')"
+                        f"div[role='dialog'] div[role='button']:has-text('{profile_name}'), div[role='dialog'] :text('{profile_name}'), div[role='menu'] :text('{profile_name}')"
                     ).first
+                    if opt.count() == 0:
+                        see_all = fb_page.locator("div[role='dialog'] :text('Xem tất cả trang cá nhân'), div[role='dialog'] :text('See all profiles')").first
+                        if see_all.count() > 0:
+                            see_all.click(force=True)
+                            time.sleep(2.5)
+                            opt = fb_page.locator(
+                                f"div[role='dialog'] div[role='button']:has-text('{profile_name}'), div[role='dialog'] :text('{profile_name}')"
+                            ).first
                     if opt.count() > 0:
+                        print(f"   ✔ Bấm chọn chuyển sang '{profile_name}'...")
                         opt.click(force=True)
-                        time.sleep(8)
+                        time.sleep(9)
 
             for _ in range(10):
                 try:
                     fb_page = context.pages[0] if context.pages else context.new_page()
+                    if "profile.php" in profile_url and profile_url.split("id=")[-1] not in fb_page.url:
+                        fb_page.goto(profile_url, timeout=45000)
+                        time.sleep(5)
                     fb_page.evaluate("window.scrollTo(0, 350)")
                     break
                 except Exception:
                     time.sleep(2)
             time.sleep(2)
 
-            parent_btn = fb_page.locator('div[role="button"]:has-text("Bạn đang nghĩ gì?")').first
+            parent_btn = fb_page.locator(composer_sel).first
+            if not parent_btn.is_visible():
+                safe_screenshot(fb_page, os.path.join(screenshots_dir, "fb_composer_debug.png"))
             parent_btn.wait_for(state="visible", timeout=20000)
             box = parent_btn.bounding_box()
             if box:
@@ -903,6 +918,7 @@ def publish_to_ohana_and_report(video_path, summary_text, topic, scenes, cfg, fb
         )
         content_msg_id = c_resp.json().get("_id")
         print(f"   ✔ [Ohana] Đã đăng video (ID: {video_msg_id}) & bài tóm tắt (ID: {content_msg_id})!")
+        print(f"   ✔ [Ohana] Public Streaming URL: {streaming_url}")
 
     if rep_id and "YOUR_" not in rep_id:
         fb_status = (fb_res or {}).get("status", "N/A")
