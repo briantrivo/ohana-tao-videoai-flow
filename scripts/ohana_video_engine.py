@@ -148,16 +148,19 @@ def kill_browser_processes(browser_exe):
 
 def is_cdp_ready(port=9222):
     try:
-        urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=1)
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        opener.open(f"http://127.0.0.1:{port}/json/version", timeout=1)
         return True
     except Exception:
         return False
 
 
 def launch_browser_offscreen(url, browser_exe, port=9222, offscreen=True):
+    os.environ["NO_PROXY"] = "127.0.0.1,localhost"
+    os.environ["no_proxy"] = "127.0.0.1,localhost"
     kill_browser_processes(browser_exe)
     pos_flag = "--window-position=-3200,-3200" if offscreen else "--window-position=80,60"
-    cmd = f'"{browser_exe}" --remote-debugging-port={port} {pos_flag} --window-size=1280,900 --no-first-run "{url}"'
+    cmd = f'"{browser_exe}" --remote-debugging-port={port} --remote-allow-origins=* {pos_flag} --window-size=1280,900 --no-first-run "{url}"'
 
     if sys.platform == "win32" and offscreen:
         import win32process
@@ -434,6 +437,10 @@ def produce_video_on_flow(
 
             # 4. Thiết lập số lượng phân cảnh (5, 6, ...)
             configure_scene_count(flow_page, tool_frame, scenes)
+            try:
+                tool_frame.locator("div[title*='Nhân vật chính']").first.scroll_into_view_if_needed()
+            except Exception:
+                pass
             safe_screenshot(flow_page, os.path.join(screenshots_dir, "step0_setup_ready.png"))
 
             # BƯỚC 1: TẠO KỊCH BẢN
@@ -456,14 +463,16 @@ def produce_video_on_flow(
                     break
             safe_screenshot(flow_page, os.path.join(screenshots_dir, "step1_kich_ban.png"))
 
-            # BƯỚC 2: TẠO CHUỖI ẢNH (NANO BANANA PRO)
+            # BƯỚC 2: TẠO CHUỖI ẢNH (NANO BANANA PRO) + TỰ ĐỘNG KHÔI PHỤC CẢNH KHUYẾT
             print(f"\n>>> BƯỚC 2: BẤM NÚT '2. Tạo chuỗi ảnh' ({actual_scenes} cảnh - Nano Banana Pro)...")
             btn_step2 = tool_frame.locator("button:has-text('2. Tạo chuỗi ảnh'), button:has-text('Tạo chuỗi ảnh')").first
             btn_step2.scroll_into_view_if_needed()
             btn_step2.click(force=True)
             time.sleep(5)
 
-            for wait_s in range(max(100, actual_scenes * 22)):
+            idle_img_ticks = 0
+            retried_missing_imgs = 0
+            for wait_s in range(max(110, actual_scenes * 24)):
                 time.sleep(2)
                 txt = tool_frame.locator("body").inner_text()
                 dl_count = tool_frame.locator("button").filter(has_text="download").count()
@@ -473,6 +482,27 @@ def produce_video_on_flow(
                 if dl_count >= actual_scenes and not is_creating and wait_s >= 8:
                     print(f"   ✔ Đã sinh xong toàn bộ {dl_count}/{actual_scenes} ảnh storyboard sau {wait_s * 2}s!")
                     break
+                if not is_creating and dl_count < actual_scenes and wait_s >= 10:
+                    idle_img_ticks += 1
+                    if idle_img_ticks >= 8 and retried_missing_imgs < 2:
+                        retried_missing_imgs += 1
+                        idle_img_ticks = 0
+                        print(f"   ⚠️ Phát hiện {actual_scenes - dl_count} cảnh khuyết ảnh, kích hoạt tạo lại ảnh bị thiếu (lần {retried_missing_imgs})...")
+                        try:
+                            tool_frame.evaluate("""(nScenes) => {
+                                const refBtns = Array.from(document.querySelectorAll('button'))
+                                    .filter(b => b.innerText.trim() === 'refresh' && !b.disabled)
+                                    .slice(0, nScenes);
+                                refBtns.forEach((b) => {
+                                    const card = b.closest('div[class*="rounded"]');
+                                    const hasDl = card && card.innerText.includes('open_in_full');
+                                    if (!hasDl) b.click();
+                                });
+                            }""", actual_scenes)
+                        except Exception:
+                            pass
+                else:
+                    idle_img_ticks = 0
             safe_screenshot(flow_page, os.path.join(screenshots_dir, "step2_chuoi_anh.png"))
 
             # BƯỚC 3: ĐỒNG NHẤT PROMPT
@@ -505,13 +535,15 @@ def produce_video_on_flow(
             time.sleep(2)
             safe_screenshot(flow_page, os.path.join(screenshots_dir, "step3_dong_nhat_prompt.png"))
 
-            # BƯỚC 4: XUẤT VIDEO ĐỒNG LOẠT (OMNI FLASH)
+            # BƯỚC 4: XUẤT VIDEO ĐỒNG LOẠT (OMNI FLASH) + TỰ ĐỘNG XUẤT BỔ SUNG CẢNH SÓT
             print(f"\n>>> BƯỚC 4: BẤM NÚT '4. Xuất video đồng loạt' ({actual_scenes} clips)...")
             btn_step4 = tool_frame.locator("button:has-text('4. Xuất video đồng loạt'), button:has-text('Xuất video đồng loạt')").first
             btn_step4.scroll_into_view_if_needed()
             btn_step4.click(force=True)
             time.sleep(8)
 
+            idle_vid_ticks = 0
+            retried_missing_vids = 0
             for wait_s in range(max(180, actual_scenes * 40)):
                 time.sleep(4)
                 txt = tool_frame.locator("body").inner_text()
@@ -522,6 +554,24 @@ def produce_video_on_flow(
                 if (recreate_btns >= actual_scenes or f"{actual_scenes} CLIPS" in txt or f"{actual_scenes} clips" in txt) and not is_rendering and wait_s >= 8:
                     print(f"   ✔ Cả {actual_scenes}/{actual_scenes} phân cảnh video đã kết xuất hoàn tất sau {wait_s * 4}s!")
                     break
+                if not is_rendering and recreate_btns < actual_scenes and wait_s >= 12:
+                    idle_vid_ticks += 1
+                    if idle_vid_ticks >= 8 and retried_missing_vids < 2:
+                        retried_missing_vids += 1
+                        idle_vid_ticks = 0
+                        print(f"   ⚠️ Phát hiện {actual_scenes - recreate_btns} clip chưa render, kích hoạt xuất video bổ sung (lần {retried_missing_vids})...")
+                        try:
+                            for xu in tool_frame.locator("button:has-text('Xuất Video')").all():
+                                try:
+                                    if xu.is_visible(timeout=500) and not xu.is_disabled(timeout=500):
+                                        xu.click(force=True, timeout=2000)
+                                        time.sleep(2)
+                                except Exception:
+                                    pass
+                        except Exception:
+                            pass
+                else:
+                    idle_vid_ticks = 0
             safe_screenshot(flow_page, os.path.join(screenshots_dir, "step4_scenes_rendered.png"))
 
             # BƯỚC 5: GHÉP PHIM (RENDER) & LƯU FILE MP4
